@@ -1,6 +1,9 @@
-# Tic Tap Due website (public sign-up page only — the app code is NOT in this repo).
+# Tic Tap Due website: public page + tester admin (admin/, welcome/, netlify/functions). The app code is NOT in this repo.
 [build]
   publish = "."
+
+[functions]
+  directory = "netlify/functions"
 
 [[headers]]
   for = "/*"
@@ -13,3 +16,28 @@
   for = "/thanks.html"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/welcome/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "no-store"
+
+# Tools and tests are never served
+[[redirects]]
+  from = "/tools/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404"
+  status = 404
+  force = true

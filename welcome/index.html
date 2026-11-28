@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Welcome, tester · Tic Tap Due</title>
+<link rel="icon" href="https://numberstate.netlify.app/img/ttd/Tic.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(110% 80% at 50% 0,#6A24A8,#3A1260);color:#24123A;font:18px/1.6 "Nunito",system-ui,sans-serif;padding:24px 16px}
+.box{max-width:560px;margin:0 auto;background:#fff;border-radius:22px;padding:26px;box-shadow:0 10px 30px rgba(10,0,25,.35)}
+h1{font:800 clamp(1.7rem,6vw,2.3rem)/1.1 "Baloo 2",sans-serif;margin:0 0 10px;color:#4D1A9E}
+label{display:block;font-weight:800;margin:10px 0 4px}input{width:100%;min-height:50px;font:inherit;padding:0 12px;border:2px solid #C9B4EA;border-radius:12px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:16px;border:0;background:#6D2FD1;color:#fff;font:inherit;font-weight:800;cursor:pointer;margin:12px 8px 0 0;text-decoration:none}
+.btn.gold{background:#F6C33B;color:#24123A}.ghost{background:#fff;color:#4D1A9E;border:2px solid #C9B4EA}
+.muted{color:#6B5A80;font-size:.95rem}.msg{min-height:1.5em;font-weight:800}.err{color:#b00020}.mark{width:64px;height:64px;border-radius:16px;margin-bottom:10px;background:#5A1F93}[hidden]{display:none!important}
+</style>
+</head>
+<body><main class="box"><img class="mark" src="https://numberstate.netlify.app/img/ttd/Tic.webp" alt="">
+<section id="vPw" hidden><h1 id="pwH">Welcome to Tic Tap Due</h1><p id="pwP">Make a password for your tester account.</p>
+ <form id="fPw"><label for="pw">New password (8 or more characters)</label><input id="pw" type="password" minlength="8" autocomplete="new-password" required><label for="pw2">Type it again</label><input id="pw2" type="password" minlength="8" autocomplete="new-password" required><button type="submit">Save password</button></form><p class="msg" id="pwMsg" role="status"></p></section>
+<section id="vIn" hidden><h1>Tic Tap Due testers</h1><form id="fIn"><label for="e">Email</label><input id="e" type="email" autocomplete="username" required><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required><button type="submit">Sign in</button></form><p class="msg" id="inMsg" role="status"></p></section>
+<section id="vAge" hidden><h1>Are you 18 or older?</h1><p>Tic Tap Due is for adults 18+ (or your state's lottery age). It tracks lottery results for fun. Every draw is random and nothing here predicts winners.</p>
+ <button id="bYes" class="gold">Yes, I'm 18 or older</button><button id="bNo" class="ghost">No</button><p class="muted">Need help with gambling? Call or text <a href="tel:18006973738">1-800-MY-RESET</a> (1-800-697-3738).</p></section>
+<section id="vGo" hidden><h1>You're in<span id="nm"></span>!</h1><p>Your Tic Tap Due test runs until <b id="end"></b>.</p>
+ <p><a class="btn gold" id="go" href="#" target="_blank" rel="noopener">Open Tic Tap Due</a></p>
+ <p class="muted">Please don't share this link. Problems or ideas? Email <a href="mailto:tictapdue@gmail.com">tictapdue@gmail.com</a>. Draws are random; play responsibly.</p></section>
+<section id="vEnd" hidden><h1 id="endH">Thanks for testing!</h1><p id="endP">Your testing time is over. Thank you for helping Tic Tap Due.</p></section>
+<p><button id="bOut" class="ghost" hidden>Sign out</button></p>
+</main>
+<script src="/admin/auth.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);const V=['vPw','vIn','vAge','vGo','vEnd'];const show=v=>{V.forEach(x=>$(x).hidden=x!==v);$('bOut').hidden=v==='vIn'||v==='vPw'};
+const fmt=t=>new Date(t).toLocaleString('en-US',{timeZone:'America/Chicago',weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' Central';
+const h=new URLSearchParams(location.hash.slice(1));const inv=h.get('invite_token'),rec=h.get('recovery_token');if(inv||rec)history.replaceState(null,'',location.pathname);
+async function status(body){try{const s=await TTDAuth.fn('ttd-me',body||{});
+ if(s.admin){location.href='/admin/';return}
+ if(s.revoked){$('endH').textContent='Access closed';$('endP').textContent='Your tester access was closed by Tic Tap Due.';return show('vEnd')}
+ if(s.saidNo){$('endH').textContent='Sorry';$('endP').textContent='Tic Tap Due is only for adults 18 and older.';return show('vEnd')}
+ if(s.needAge)return show('vAge');
+ if(s.expired)return show('vEnd');
+ $('nm').textContent=s.name?', '+s.name.split(' ')[0]:'';$('end').textContent=fmt(s.end);$('go').href=s.link||'#';show('vGo')}
+ catch(e){if(e.status===401){await TTDAuth.signOut();return show('vIn')}$('inMsg').textContent=e.message;$('inMsg').className='msg err';show('vIn')}}
+$('fPw').addEventListener('submit',async e=>{e.preventDefault();if($('pw').value!==$('pw2').value){$('pwMsg').textContent='The two passwords are different.';$('pwMsg').className='msg err';return}
+ try{if(inv)await TTDAuth.acceptInvite(inv,$('pw').value);else{await TTDAuth.setPassword($('pw').value)}$('pw').value=$('pw2').value='';status()}catch(x){$('pwMsg').textContent='This link has already been used or has expired. Ask Tic Tap Due for a new invitation.';$('pwMsg').className='msg err'}});
+$('fIn').addEventListener('submit',async e=>{e.preventDefault();try{await TTDAuth.signIn($('e').value.trim(),$('p').value);$('p').value='';status()}catch(x){$('inMsg').textContent='Email or password is not right.';$('inMsg').className='msg err'}});
+$('bYes').addEventListener('click',()=>status({op:'age',yes:true}));$('bNo').addEventListener('click',()=>status({op:'age',yes:false}));
+$('bOut').addEventListener('click',async()=>{await TTDAuth.signOut();show('vIn')});
+if(inv)show('vPw');else if(rec){TTDAuth.useRecovery(rec).then(()=>{$('pwH').textContent='Choose a new password';$('pwP').textContent='';show('vPw')}).catch(()=>{$('inMsg').textContent='That reset link has expired.';show('vIn')})}
+else if(TTDAuth.signedIn())status();else show('vIn');
+})();
+</script>
+</body></html>
