@@ -77,7 +77,7 @@ http.createServer(async (req, res) => {
   } catch (e) { console.error(e); send(res, 500, 'error'); }
 }).listen(PORT, () => {
   /* the owner is invited first, like on the real site */
-  for (const [n, em] of String(process.env.TTD_ADMINS || 'owner@x.test').split(',').entries()) { const id = crypto.randomUUID(); const inv = 'admininvite' + n; users.set(id, { id, email: em.trim().toLowerCase(), invite: inv, app_metadata: { provider: 'email' }, user_metadata: {} }); mail(users.get(id).email, 'invite', inv); }
+  for (const [n, em] of ([process.env.TTD_ADMINS, process.env.TTD_ADMIN_EMAILS].filter(Boolean).join(',') || 'owner@x.test').split(',').entries()) { const id = crypto.randomUUID(); const inv = 'admininvite' + n; users.set(id, { id, email: em.trim().toLowerCase(), invite: inv, app_metadata: { provider: 'email' }, user_metadata: {} }); mail(users.get(id).email, 'invite', inv); }
   console.log('mock netlify on', PORT);
 });
 module.exports = { users };

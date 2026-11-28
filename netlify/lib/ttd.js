@@ -1,13 +1,13 @@
 'use strict';
 /* Tic Tap Due tester system (Nov 28). Same idea as the NumberState beta, kept completely separate.
    Settings live ONLY in Netlify environment variables for the tictapdue site, never in this public repo:
-     TTD_ADMINS        comma list of admin emails (the owner and Coa). Only these can open the admin page tools.
+     TTD_ADMINS (or TTD_ADMIN_EMAILS) comma list of admin emails (the owner and Coa). Only these can open the admin page tools.
      TTD_APP_URL       the Tic Tap Due app link handed to testers (kept out of the public pages).
      TTD_DAYS          days each tester gets, counted from their first visit after joining (default 1)
      TTD_MAX_TESTERS   testers allowed at a time (default 60). Revoked testers and finished testers don't count.
    Netlify checks each sign-in token and gives it to us as context.clientContext.user; changing accounts uses the
    short-lived admin token Netlify puts in context.clientContext.identity. */
-const ADMINS = () => String(process.env.TTD_ADMINS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+const ADMINS = () => [process.env.TTD_ADMINS, process.env.TTD_ADMIN_EMAILS].map(v => String(v || '')).join(',').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
 const DAYS = () => +(process.env.TTD_DAYS || 1);
 const MAX = () => +(process.env.TTD_MAX_TESTERS || 60);
 const isAdmin = e => ADMINS().includes(String(e || '').trim().toLowerCase());
