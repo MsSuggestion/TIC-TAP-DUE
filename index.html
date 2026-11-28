@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tic Tap Due · Meet the crew</title>
-<meta name="description" content="Tic Tap Due puts a winning Pick 3, 4 or 5 on four boards. Every line is a number, and you see how long each one has been gone in your state. Apply free to test it through Fri, Nov 20, or join the list. 18+.">
+<meta name="description" content="Tic Tap Due puts a winning Pick 3, 4 or 5 on four boards. Every line is a number, and you see how long each one has been gone in your state. Tester sign-ups are closed. Join the list to hear when it opens. 18+.">
 <meta property="og:title" content="Tic Tap Due · Meet the crew">
 <meta property="og:description" content="Put a winning number on four boards and see how long every line has been gone in your state. 18+.">
 <meta property="og:image" content="https://numberstate.netlify.app/img/ttd/s-welcome.webp">
@@ -113,7 +113,7 @@ footer a{color:#fff}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/"><img src="https://numberstate.netlify.app/img/ttd/Tic.webp" alt="" width="40" height="40">Tic Tap Due</a>
-    <nav aria-label="Main"><a href="#crew">The crew</a><a href="#inside">Inside the app</a><a href="#join" data-open>Apply</a><a href="#join" data-closed hidden>Join the list</a><a href="https://numberstate.netlify.app/">Number State</a></nav>
+    <nav aria-label="Main"><a href="#crew">The crew</a><a href="#inside">Inside the app</a><a href="#join" data-closed>Join the list</a><a href="https://numberstate.netlify.app/">Number State</a></nav>
   </div>
 </header>
 
@@ -123,8 +123,7 @@ footer a{color:#fff}
     <p class="kick">WITH TAMMY AND COA · FROM THE NUMBER STATE FAMILY</p>
     <h1>Tic Tap Due</h1>
     <p class="lead">Put a winning Pick 3, 4 or 5 on four boards. Every line on a board is a number, and Tic Tap Due shows how long each one has been gone in your state.</p>
-    <span class="badge" data-open>30 free tester spots · applications close Fri, Nov 20 at 11:59 PM Central</span>
-    <span class="badge" data-closed hidden>Tester spots are closed · join the list to hear when it opens</span>
+    <span class="badge" data-closed>Tester spots are closed · join the list to hear when it opens</span>
     <div class="crew" aria-label="The Tic Tap Due crew">
       <figure><img src="https://numberstate.netlify.app/img/ttd/Tic.webp" alt="Tic, a smiling number board in gold sneakers" width="320" height="320"><figcaption>Tic<small>The host</small></figcaption></figure>
       <figure><img src="https://numberstate.netlify.app/img/ttd/Tap.webp" alt="Tap, a purple game piece pointing" width="320" height="320"><figcaption>Tap<small>Your guide</small></figcaption></figure>
@@ -133,8 +132,7 @@ footer a{color:#fff}
       <figure><img src="https://numberstate.netlify.app/img/ttd/Pip.webp" alt="Pip, a lavender die with gold dots" width="320" height="320"><figcaption>Pip<small>The reveal</small></figcaption></figure>
     </div>
     <div class="cta">
-      <a class="btn btn-gold" href="#join" data-open>Apply for a tester spot</a>
-      <a class="btn btn-gold" href="#join" data-closed hidden>Join the Tic Tap Due list</a>
+      <a class="btn btn-gold" href="#join" data-closed>Join the Tic Tap Due list</a>
       <a class="btn btn-ghost" href="#inside">See inside the app</a>
     </div>
   </div>
@@ -176,51 +174,14 @@ footer a{color:#fff}
 <section id="join" style="padding-top:0">
   <div class="wrap split">
     <div class="side">
-      <div data-open>
-        <h2>Be one of the first 30 testers</h2>
-        <p style="margin:14px 0 0"><span class="big">30</span></p>
-        <ul class="perks">
-          <li>Try Tic Tap Due before anyone else and tell us what to fix</li>
-          <li>We pick 30 testers after applications close</li>
-          <li>Applications close <b>Fri, Nov 20 at 11:59 PM Central</b></li>
-          <li>Free to apply. No purchase needed.</li>
-        </ul>
-        <p class="fine-print">18+ and US residents only. Testers are announced after applications close. Want Number State too? <a href="https://numberstate.netlify.app/#join">Join the Number State launch list</a>.</p>
-      </div>
-      <div data-closed hidden>
+      <div data-closed>
         <h2>Tester spots are closed</h2>
         <p class="intro">Thanks to everyone who applied. Testers are announced on Facebook and by email. Join the list and we'll email you when Tic Tap Due opens.</p>
         <p class="fine-print" style="margin-top:12px">18+ only. Want Number State too? <a href="https://numberstate.netlify.app/#join">Join the Number State launch list</a>.</p>
       </div>
     </div>
     <div>
-      <div class="panel" data-open>
-        <h3>Apply for a tester spot</h3>
-        <form name="ttd-testers" method="POST" action="/thanks.html?f=ttd" data-netlify="true" netlify-honeypot="company">
-          <input type="hidden" name="form-name" value="ttd-testers">
-          <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
-          <div class="row2">
-            <label>First name<input id="t-name" name="name" autocomplete="given-name" required></label>
-            <label>Email<input id="t-email" type="email" name="email" autocomplete="email" required></label>
-          </div>
-          <div class="row2">
-            <label>State<input id="t-state" name="state" autocomplete="address-level1" placeholder="e.g. Georgia" required></label>
-            <label>Phone type
-              <select id="t-phone" name="phone" required><option value="">Choose one</option><option>iPhone</option><option>Android</option><option>Computer only</option></select>
-            </label>
-          </div>
-          <fieldset><legend>Which games do you play?</legend>
-            <div class="games"><label><input type="checkbox" name="games" value="Pick 3">Pick 3</label><label><input type="checkbox" name="games" value="Pick 4">Pick 4</label><label><input type="checkbox" name="games" value="Pick 5">Pick 5</label></div>
-          </fieldset>
-          <label>Why do you want to test Tic Tap Due?<textarea id="t-why" name="why" maxlength="600" placeholder="Tell us how you play and what you'd want Tic Tap Due to do for you." required></textarea></label>
-          <label>Facebook name <span class="opt">(optional)</span><input id="t-social" name="social" placeholder="So we can tag you if you're picked"></label>
-          <label class="check"><input type="checkbox" name="age" value="18+" required><span>I'm 18 or older and I live in the US.</span></label>
-          <label class="check"><input type="checkbox" name="updates" value="yes" checked><span>Email me Tic Tap Due and Number State news.</span></label>
-          <button class="btn btn-main" type="submit">Apply for a Tic Tap Due tester spot</button>
-          <p class="fine-print">We only use your email for Tic Tap Due and Number State updates. Unsubscribe anytime. <a href="privacy.html">Privacy</a></p>
-        </form>
-      </div>
-      <div class="panel" data-closed hidden>
+      <div class="panel" data-closed>
         <h3>Join the Tic Tap Due list</h3>
         <form name="ttd-launch" method="POST" action="/thanks.html?f=ttdlaunch" data-netlify="true" netlify-honeypot="company">
           <input type="hidden" name="form-name" value="ttd-launch">
@@ -246,7 +207,7 @@ footer a{color:#fff}
   </div>
 </footer>
 <script>
-/* After Fri Nov 20 11:59 PM Central the tester form closes and the list form shows. */
+/* Nov 28 (owner): tester sign-ups are closed for good; only the list form remains. */
 (function(){if(Date.now()<=Date.parse('2026-11-21T05:59:59Z'))return;
 document.querySelectorAll('[data-open]').forEach(function(e){e.hidden=true});
 document.querySelectorAll('[data-closed]').forEach(function(e){e.hidden=false});})();
