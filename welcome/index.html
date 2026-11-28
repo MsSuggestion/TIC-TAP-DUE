@@ -34,8 +34,11 @@ button,.btn{display:inline-flex;align-items:center;justify-content:center;min-he
 (function(){
 const $=id=>document.getElementById(id);const V=['vPw','vIn','vAge','vGo','vEnd'];const show=v=>{V.forEach(x=>$(x).hidden=x!==v);$('bOut').hidden=v==='vIn'||v==='vPw'};
 const fmt=t=>new Date(t).toLocaleString('en-US',{timeZone:'America/Chicago',weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' Central';
+const DEV=(function(){let id='';try{id=localStorage.getItem('ttd.dev')||''}catch(_){}if(!/^[a-z0-9]{10,32}$/.test(id)){id=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>(b%36).toString(36)).join('');try{localStorage.setItem('ttd.dev',id)}catch(_){}}
+ const u=navigator.userAgent;const os=/iPad/.test(u)?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?(/Mobile/.test(u)?'Android phone':'Android tablet'):/Windows/.test(u)?'Windows computer':/Mac/.test(u)?(navigator.maxTouchPoints>1?'iPad':'Mac computer'):/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux computer':'device';
+ const br=/Edg\//.test(u)?'Edge':/SamsungBrowser/.test(u)?'Samsung Internet':/CriOS|Chrome\//.test(u)?'Chrome':/FxiOS|Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'browser';return{id,k:os+' · '+br}})();
 const h=new URLSearchParams(location.hash.slice(1));const inv=h.get('invite_token'),rec=h.get('recovery_token');if(inv||rec)history.replaceState(null,'',location.pathname);
-async function status(body){try{const s=await TTDAuth.fn('ttd-me',body||{});
+async function status(body){try{const s=await TTDAuth.fn('ttd-me',{...(body||{}),dev:DEV});
  if(s.admin){location.href='/admin/';return}
  if(s.revoked){$('endH').textContent='Access closed';$('endP').textContent='Your tester access was closed by Tic Tap Due.';return show('vEnd')}
  if(s.saidNo){$('endH').textContent='Sorry';$('endP').textContent='Tic Tap Due is only for adults 18 and older.';return show('vEnd')}
@@ -47,6 +50,7 @@ $('fPw').addEventListener('submit',async e=>{e.preventDefault();if($('pw').value
  try{if(inv)await TTDAuth.acceptInvite(inv,$('pw').value);else{await TTDAuth.setPassword($('pw').value)}$('pw').value=$('pw2').value='';status()}catch(x){$('pwMsg').textContent='This link has already been used or has expired. Ask Tic Tap Due for a new invitation.';$('pwMsg').className='msg err'}});
 $('fIn').addEventListener('submit',async e=>{e.preventDefault();try{await TTDAuth.signIn($('e').value.trim(),$('p').value);$('p').value='';status()}catch(x){$('inMsg').textContent='Email or password is not right.';$('inMsg').className='msg err'}});
 $('bYes').addEventListener('click',()=>status({op:'age',yes:true}));$('bNo').addEventListener('click',()=>status({op:'age',yes:false}));
+$('go').addEventListener('click',()=>{if($('go').getAttribute('href')!=='#')TTDAuth.fn('ttd-me',{op:'open',dev:DEV}).catch(()=>{})});
 $('bOut').addEventListener('click',async()=>{await TTDAuth.signOut();show('vIn')});
 if(inv)show('vPw');else if(rec){TTDAuth.useRecovery(rec).then(()=>{$('pwH').textContent='Choose a new password';$('pwP').textContent='';show('vPw')}).catch(()=>{$('inMsg').textContent='That reset link has expired.';show('vIn')})}
 else if(TTDAuth.signedIn())status();else show('vIn');

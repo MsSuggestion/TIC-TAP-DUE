@@ -34,11 +34,21 @@ async function caller(event, context) {
   let body = {}; try { body = JSON.parse(event.body || '{}'); } catch { return { err: json(400, { error: 'bad json' }) }; }
   return { u, body };
 }
+/* devices a tester signed in from (welcome page). Each browser keeps its own random id; k = a short label like "iPhone · Safari". */
+const devList = am => Object.entries(am.ttd_dev || {}).map(([id, d]) => ({ id, k: String(d.k || 'device').slice(0, 40), first: +d.f || 0, last: +d.l || 0, opens: +d.n || 0 })).sort((a, b) => b.last - a.last);
+async function noteDevice(context, u, dev, open, now = Date.now()) {
+  if (!dev || !/^[a-z0-9]{10,32}$/.test(String(dev.id || ''))) return;
+  const all = { ...((u.app_metadata || {}).ttd_dev || {}) }, id = dev.id, old = all[id];
+  if (old && !open && now - (+old.l || 0) < 10 * 60e3) return; /* seen in the last 10 min: nothing to write */
+  all[id] = { k: String(dev.k || 'device').replace(/[^\w ·.()-]/g, '').slice(0, 40), f: old ? +old.f : now, l: now, n: (old ? +old.n || 0 : 0) + (open ? 1 : 0) };
+  const keep = Object.entries(all).sort((a, b) => (+b[1].l) - (+a[1].l)).slice(0, 12);
+  await putUser(context, u.id, { app_metadata: { ttd_dev: Object.fromEntries(keep) } });
+}
 /* a tester's status (admins are never testers) */
 function state(u, now = Date.now()) {
   const am = u.app_metadata || {}, um = u.user_metadata || {};
   const start = +am.ttd_start || 0, end = start ? start + DAYS() * 864e5 : 0;
   return { email: u.email, name: String(um.full_name || '').slice(0, 40), admin: isAdmin(u.email), joined: !!u.confirmed_at, ageOk: !!am.ttd_age_ok,
-    start, end, expired: !!start && now > end, revoked: !!am.ttd_revoked, invitedBy: am.ttd_invited_by || '', lastSignIn: u.last_sign_in_at || null };
+    start, end, expired: !!start && now > end, revoked: !!am.ttd_revoked, invitedBy: am.ttd_invited_by || '', lastSignIn: u.last_sign_in_at || null, devices: devList(am) };
 }
-module.exports = { ADMINS, DAYS, MAX, isAdmin, json, idFetch, getUser, putUser, listUsers, caller, state };
+module.exports = { devList, noteDevice, ADMINS, DAYS, MAX, isAdmin, json, idFetch, getUser, putUser, listUsers, caller, state };
